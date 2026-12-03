@@ -1,11 +1,11 @@
 # Changelog — lgpd-mask-mcp
 
-## 2026-12-03 — Restore packaging + verify stack
+## 2026-12-03 — Restore packaging + verify stack (branch tech/)
 
-- **O quê:** Versionados `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK.
-- **Por quê:** MVP no git sem `package.json`/ignores quebrava clone/build; glob `**/*.test.ts` pulava `mask.test.ts` no Alpine.
-- **Antes → Depois:** Artefatos locais só no disco → commitados; 6 testes acidentais → 17 verdes + smoke.
-- **Impacto:** Clone/build/test reproduzível; push remoto ainda depende de OK.
+- **O quê:** Branch `tech/restore-packaging-cursor-dx` com `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK.
+- **Por quê:** MVP no git sem `package.json`/ignores quebrava clone/build; glob `**/*.test.ts` pulava `mask.test.ts` no Alpine; entrega via PR em vez de push direto em `main`.
+- **Antes → Depois:** Artefatos locais só no disco → na branch; 6 testes acidentais → 17 verdes + smoke; commits locais em `main` → `main` alinhada a `origin/main`.
+- **Impacto:** Clone/build/test reproduzível após merge do PR; Kayque abre o PR manualmente.
 
 ## 2026-12-02 — Scrub paths absolutos + secrets dos artefatos versionáveis
 
