@@ -1,5 +1,12 @@
 # Changelog — lgpd-mask-mcp
 
+## 2026-12-03 — Restore packaging + verify stack
+
+- **O quê:** Versionados `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK.
+- **Por quê:** MVP no git sem `package.json`/ignores quebrava clone/build; glob `**/*.test.ts` pulava `mask.test.ts` no Alpine.
+- **Antes → Depois:** Artefatos locais só no disco → commitados; 6 testes acidentais → 17 verdes + smoke.
+- **Impacto:** Clone/build/test reproduzível; push remoto ainda depende de OK.
+
 ## 2026-12-02 — Scrub paths absolutos + secrets dos artefatos versionáveis
 
 - **O quê:** Removidos paths `C:/Users/...` de README/`mcp.json.example`; placeholders `<ABSOLUTE_PATH_TO_THIS_REPO>` / `<LOCAL_*>`; `.env.example` sem senha real; Compose exige senha/salt via `.env`; `DATABASE_URL` obrigatória no código; `docs/UPLOAD.md` (upload web não respeita gitignore); limpeza de paths Empregos em AGENTS/rules.

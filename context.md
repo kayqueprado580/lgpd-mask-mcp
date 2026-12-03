@@ -1,29 +1,32 @@
 # Context — lgpd-mask-mcp
 
-## Agora (2026-12-02)
+## Agora (2026-12-03)
 
-- Build/reload pedido: DB up, `npm run build` OK, imagem Docker `mcp` rebuilt.
-- Reload Window do Cursor: agente não alcançou a janela (outro monitor / foco) — Kayque precisa dar Ctrl+Shift+P → Reload.
-- Upload web: `docs/UPLOAD.md`.
+- Stack verificada: `db` healthy, imagem `mcp` built, `tsc` OK.
+- Testes: 17 unit/integration + `test:db` + `smoke-sample` OK (PII mascarado).
+- Commitados em `main` os artefatos que faltavam do MVP inicial (`package.json`, ignores, `.env.example`, Cursor rules/example).
+- Host sem Node no PATH — happy path via Docker (`compose` + `node:20-alpine` para testes).
 
 ## Em discussão
 
-- Kayque fará upload via web UI do GitHub.
+- (nenhum)
 
 ## Decidido
 
 - Placeholders em examples; `.env` obrigatório para Compose/app.
+- Commits conventional direto em `main` (pedido explícito do Kayque).
 
 ## Pendente
 
-- [ ] Kayque: ao zipar, excluir lista de UPLOAD.md
+- [ ] Kayque: ao zipar/upload, excluir lista de `docs/UPLOAD.md`
 - [ ] Confirmar MCP no Cursor após reload se mexeu no mcp.json
+- [ ] Push remoto só com OK explícito (commits locais feitos)
 
 ## Últimas falas
 
-- Kayque: path absoluto e env não podem subir; upload de uma vez via web.
+- Kayque: subir containers, build, testes e commits em main (conventional).
 
 ## Próximo passo
 
-1. Revisar `docs/UPLOAD.md` antes de enviar.  
-2. Não incluir `.env` nem `.cursor/mcp.json` no ZIP.
+1. Pedir OK para `git push origin main` se quiser remoto.  
+2. Plugar MCP no Cursor e validar `sample_safe`.
