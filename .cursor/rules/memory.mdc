@@ -1,0 +1,33 @@
+---
+description: Memória virtual — ler e atualizar context/changelog
+alwaysApply: true
+---
+
+# Memória
+
+Arquivos obrigatórios:
+
+| Arquivo | Função |
+|---------|--------|
+| `context.md` | Estado agora, pendências, próximo passo |
+| `CHANGELOG.md` | Histórico (entrada no topo) |
+
+## Ordem
+
+1. Ler `context.md` (e `CHANGELOG.md` se retomar mudança) **antes** de codar.
+2. Executar a tarefa.
+3. Atualizar memória no disco.
+4. Responder ao humano.
+
+## Changelog (formato)
+
+```markdown
+## AAAA-MM-DD — Título curto
+
+- **O quê:** ...
+- **Por quê:** ...
+- **Antes → Depois:** ...
+- **Impacto:** ...
+```
+
+Data real. Não inventar mudança.

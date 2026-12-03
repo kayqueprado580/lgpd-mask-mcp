@@ -1,0 +1,10 @@
+---
+description: Idioma do projeto lgpd-mask-mcp
+alwaysApply: true
+---
+
+# Idioma
+
+- Comunicação com o humano e docs (`.md`, README, context, changelog): **pt-BR**.
+- Código, ids, nomes de tools, arquivos técnicos: inglês curto neutro (`query_masked`, `mask.ts`).
+- Não inventar claims jurídicos em EN/PT (“LGPD compliant”). Usar: **reduz risco**.

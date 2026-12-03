@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "lgpd-mask": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "--profile",
+        "full",
+        "run",
+        "--rm",
+        "-T",
+        "mcp"
+      ],
+      "cwd": "<ABSOLUTE_PATH_TO_THIS_REPO>",
+      "env": {}
+    },
+    "lgpd-mask-host": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "cwd": "<ABSOLUTE_PATH_TO_THIS_REPO>",
+      "env": {
+        "DATABASE_URL": "postgres://mcp:<LOCAL_PASSWORD>@localhost:5432/acme",
+        "PII_POLICY_PATH": "pii-policy.example.yaml",
+        "MASK_SALT": "<LOCAL_MASK_SALT>",
+        "ALLOWLIST_MODE": "public_all",
+        "MAX_ROWS": "50",
+        "QUERY_TIMEOUT_MS": "5000"
+      }
+    }
+  }
+}
