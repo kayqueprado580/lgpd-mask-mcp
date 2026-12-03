@@ -2,10 +2,17 @@
 
 ## 2026-12-03 — Restore packaging + verify stack (branch tech/)
 
-- **O quê:** Branch `tech/restore-packaging-cursor-dx` com `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK.
+- **O quê:** Branch `tech/restore-packaging-cursor-dx` com `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK. Ignores reforçados (`.cursor/*` com allowlist de example/rules, `.claude/`, secrets no Docker context).
 - **Por quê:** MVP no git sem `package.json`/ignores quebrava clone/build; glob `**/*.test.ts` pulava `mask.test.ts` no Alpine; entrega via PR em vez de push direto em `main`.
 - **Antes → Depois:** Artefatos locais só no disco → na branch; 6 testes acidentais → 17 verdes + smoke; commits locais em `main` → `main` alinhada a `origin/main`.
 - **Impacto:** Clone/build/test reproduzível após merge do PR; Kayque abre o PR manualmente.
+
+## 2026-12-03 — Harden .gitignore / .dockerignore
+
+- **O quê:** `.gitignore` com allowlist Cursor (só `mcp.json.example` + `rules/`); bloqueio `.env*`, `pii-policy.yaml`, dumps/CSV, `.claude/`. `.dockerignore` alinhado (secrets + docs/specs fora do build context).
+- **Por quê:** Kayque pediu ignores corretos antes do PR.
+- **Antes → Depois:** Só `.cursor/mcp.json` ignorado → todo `.cursor/*` local fora, com exceções versionáveis.
+- **Impacto:** Menos risco de subir `mcp.json`/`.env` no git ou na imagem.
 
 ## 2026-12-02 — Scrub paths absolutos + secrets dos artefatos versionáveis
 

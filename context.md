@@ -2,8 +2,9 @@
 
 ## Agora (2026-12-03)
 
-- Branch `tech/restore-packaging-cursor-dx` pronta (packaging + Cursor DX + docs).
-- Stack verificada: `db` healthy, imagem `mcp` built, `tsc` OK.
+- Branch `tech/restore-packaging-cursor-dx` (packaging + Cursor DX + docs + ignores endurecidos).
+- `.gitignore` / `.dockerignore`: secrets, `.cursor/mcp.json`, dumps; allowlist só `mcp.json.example` + `rules/`.
+- Stack verificada: `db` healthy, imagem `mcp` rebuilt OK após dockerignore.
 - Testes: 17 unit/integration + `test:db` + `smoke-sample` OK (PII mascarado).
 - `main` local alinhada a `origin/main`; entrega via PR (Kayque abre manualmente).
 - Host sem Node no PATH — happy path via Docker (`compose` + `node:20-alpine` para testes).

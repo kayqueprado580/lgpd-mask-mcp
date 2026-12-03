@@ -6,8 +6,9 @@ Upload pela UI **não respeita** `.gitignore`. Use esta lista.
 
 ```text
 .env
-.env.local
+.env.*          # exceto .env.example
 .cursor/mcp.json
+.claude/
 pii-policy.yaml
 node_modules/
 dist/

@@ -1,24 +1,30 @@
-# secrets / local — NUNCA enviar no upload web / git
+# secrets / local — NUNCA versionar
 .env
 .env.*
 !.env.example
-.env.local
 pii-policy.yaml
 
-# node
+# node / build
 node_modules/
 dist/
-coverage/
+coverage
 *.tsbuildinfo
 npm-debug.log*
 
-# IDE / OS
+# IDE / OS / agent local
 .DS_Store
 Thumbs.db
 *.swp
 .idea/
 .vscode/*
 !.vscode/extensions.json
+.claude/
+
+# Cursor: versionar só example + rules; mcp.json local fica fora
+.cursor/*
+!.cursor/mcp.json.example
+!.cursor/rules/
+!.cursor/rules/**
 
 # dumps / real data (never commit)
 *.dump
@@ -27,9 +33,6 @@ exports/
 data/real/
 *.csv
 !fixtures/**
-
-# local MCP override (if copied from example with secrets)
-.cursor/mcp.json
 
 # logs
 *.log
