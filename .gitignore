@@ -1,0 +1,36 @@
+# secrets / local — NUNCA enviar no upload web / git
+.env
+.env.*
+!.env.example
+.env.local
+pii-policy.yaml
+
+# node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# dumps / real data (never commit)
+*.dump
+*.sql.gz
+exports/
+data/real/
+*.csv
+!fixtures/**
+
+# local MCP override (if copied from example with secrets)
+.cursor/mcp.json
+
+# logs
+*.log
+logs/
