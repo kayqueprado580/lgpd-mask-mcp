@@ -1,0 +1,55 @@
+# Policy de máscara — fonte da verdade (acima de heurística).
+# Copiar para pii-policy.yaml só se precisar customizar localmente (não commitar segredos).
+
+version: 1
+defaults:
+  strategy: partial # partial | redaction | hash
+  redaction_token: "[REDACTED]"
+
+tables:
+  customers:
+    columns:
+      full_name:
+        pii: name
+        strategy: partial
+        keep_first: 1
+        keep_last: 0
+      email:
+        pii: email
+        strategy: partial
+      cpf:
+        pii: cpf
+        strategy: partial
+        keep_last: 2
+      phone:
+        pii: phone
+        strategy: partial
+        keep_last: 4
+      notes:
+        pii: free_text
+        strategy: redaction
+
+  orders:
+    columns:
+      shipping_address:
+        pii: address
+        strategy: redaction
+      customer_email:
+        pii: email
+        strategy: partial
+
+# Heurística em runtime se a coluna NÃO estiver listada acima (YAML manda quando listada)
+heuristics:
+  enabled: true
+  patterns:
+    - name: cpf_like
+      match_column: "(?i)cpf|document"
+      strategy: partial
+      keep_last: 2
+    - name: email_like
+      match_column: "(?i)email|e_mail"
+      strategy: partial
+    - name: phone_like
+      match_column: "(?i)phone|telefone|celular"
+      strategy: partial
+      keep_last: 4

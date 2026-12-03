@@ -1,0 +1,324 @@
+{
+  "allOk": true,
+  "steps": [
+    {
+      "ok": true,
+      "n": 0,
+      "title": "Plug MCP (stdio)",
+      "what": "Client SDK abre o processo node dist/index.js e fala JSON-RPC no stdio — o mesmo que o Cursor faz.",
+      "output": {
+        "connected": true,
+        "server": "lgpd-mask-mcp"
+      }
+    },
+    {
+      "ok": true,
+      "n": 1,
+      "title": "listTools",
+      "what": "Cursor descobre quais tools existem antes de chamar qualquer uma.",
+      "output": {
+        "tools": [
+          "list_tables",
+          "describe_schema",
+          "classify_pii",
+          "sample_safe",
+          "query_masked",
+          "ping"
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "n": 2,
+      "title": "ping",
+      "what": "Health: policy carregada + Postgres Acme alcançável.",
+      "input": {
+        "message": "demo-visual"
+      },
+      "output": {
+        "ok": true,
+        "server": "lgpd-mask-mcp",
+        "version": "0.1.0",
+        "echo": "demo-visual",
+        "policyVersion": 1,
+        "db": {
+          "ok": true,
+          "allowlistMode": "public_all",
+          "tables": [
+            "customers",
+            "orders"
+          ],
+          "error": null
+        },
+        "tools": [
+          "ping",
+          "list_tables",
+          "describe_schema",
+          "classify_pii",
+          "sample_safe",
+          "query_masked"
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "n": 3,
+      "title": "list_tables",
+      "what": "Só tabelas na allowlist (Acme = public_all).",
+      "input": {},
+      "output": {
+        "tables": [
+          "customers",
+          "orders"
+        ],
+        "schema": "public",
+        "allowlist_mode": "public_all"
+      }
+    },
+    {
+      "ok": true,
+      "n": 4,
+      "title": "describe_schema",
+      "what": "Colunas + flag PII (yaml/heuristic) — ainda sem ler valores.",
+      "input": {
+        "table": "customers"
+      },
+      "output": {
+        "table": "customers",
+        "schema": "public",
+        "columns": [
+          {
+            "name": "id",
+            "data_type": "integer",
+            "pii": false,
+            "source": "none"
+          },
+          {
+            "name": "full_name",
+            "data_type": "text",
+            "pii": true,
+            "pii_type": "name",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "name": "email",
+            "data_type": "text",
+            "pii": true,
+            "pii_type": "email",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "name": "cpf",
+            "data_type": "text",
+            "pii": true,
+            "pii_type": "cpf",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "name": "phone",
+            "data_type": "text",
+            "pii": true,
+            "pii_type": "phone",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "name": "notes",
+            "data_type": "text",
+            "pii": true,
+            "pii_type": "free_text",
+            "strategy": "redaction",
+            "source": "yaml"
+          },
+          {
+            "name": "created_at",
+            "data_type": "timestamp with time zone",
+            "pii": false,
+            "source": "none"
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "n": 5,
+      "title": "classify_pii",
+      "what": "Classificação explícita por coluna (origem yaml | heuristic | none).",
+      "input": {
+        "table": "customers"
+      },
+      "output": {
+        "table": "customers",
+        "columns": [
+          {
+            "column": "id",
+            "pii": false,
+            "source": "none"
+          },
+          {
+            "column": "full_name",
+            "pii": true,
+            "pii_type": "name",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "column": "email",
+            "pii": true,
+            "pii_type": "email",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "column": "cpf",
+            "pii": true,
+            "pii_type": "cpf",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "column": "phone",
+            "pii": true,
+            "pii_type": "phone",
+            "strategy": "partial",
+            "source": "yaml"
+          },
+          {
+            "column": "notes",
+            "pii": true,
+            "pii_type": "free_text",
+            "strategy": "redaction",
+            "source": "yaml"
+          },
+          {
+            "column": "created_at",
+            "pii": false,
+            "source": "none"
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "n": 6,
+      "title": "sample_safe  ★ aceite D15",
+      "what": "Lê linhas do banco e devolve JÁ MASCARADAS. CPF cru = falha.",
+      "input": {
+        "table": "customers",
+        "limit": 3
+      },
+      "output": {
+        "table": "customers",
+        "limit": 3,
+        "row_count": 3,
+        "rows": [
+          {
+            "id": 1,
+            "full_name": "A********",
+            "email": "a********@example.com",
+            "cpf": "***.***.***-25",
+            "phone": "*******0001",
+            "notes": "[REDACTED]",
+            "created_at": "2026-12-03T00:41:21.643Z"
+          },
+          {
+            "id": 2,
+            "full_name": "B*********",
+            "email": "b*********@example.com",
+            "cpf": "***.***.***-05",
+            "phone": "*******0002",
+            "notes": null,
+            "created_at": "2026-12-03T00:41:21.643Z"
+          },
+          {
+            "id": 3,
+            "full_name": "C***********",
+            "email": "c******@example.org",
+            "cpf": "***.***.***-56",
+            "phone": "*******7777",
+            "notes": "[REDACTED]",
+            "created_at": "2026-12-03T00:41:21.643Z"
+          }
+        ],
+        "masked_columns": [
+          "full_name",
+          "email",
+          "cpf",
+          "phone",
+          "notes"
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "n": 7,
+      "title": "query_masked (join)",
+      "what": "Pedido estruturado → server monta SELECT + join; e-mail mascarado; amount ok.",
+      "input": {
+        "from": "customers",
+        "joins": [
+          "orders"
+        ],
+        "where": "status=pending",
+        "limit": 5
+      },
+      "output": {
+        "from": "customers",
+        "limit": 5,
+        "row_count": 1,
+        "rows": [
+          {
+            "customers.id": 2,
+            "customers.email": "b*********@example.com",
+            "orders.amount_cents": 89900,
+            "orders.status": "pending"
+          }
+        ],
+        "masked_columns": [
+          "customers.email"
+        ],
+        "request": {
+          "from": "customers",
+          "columns": [
+            "customers.id",
+            "customers.email",
+            "orders.amount_cents",
+            "orders.status"
+          ],
+          "joins": [
+            {
+              "type": "inner",
+              "table": "orders",
+              "on": {
+                "left": "customers.id",
+                "right": "orders.customer_id"
+              }
+            }
+          ],
+          "where_count": 1,
+          "order_by": []
+        }
+      }
+    },
+    {
+      "ok": true,
+      "n": 8,
+      "title": "query_masked bloqueado",
+      "what": "Tabela fora da allowlist / inexistente no public → erro controlado (não executa SQL perigoso).",
+      "input": {
+        "from": "pg_shadow",
+        "columns": [
+          "usename"
+        ]
+      },
+      "output": {
+        "ok": false,
+        "error_code": "ALLOWLIST",
+        "message": "table not allowed: pg_shadow"
+      }
+    }
+  ]
+}

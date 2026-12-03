@@ -1,0 +1,44 @@
+# Stack local — Postgres + app MCP (profile `full`). Cursor: `compose run --rm -T mcp` (stdio).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lgpd-mask-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mcp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-acme}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./fixtures/acme:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mcp} -d ${POSTGRES_DB:-acme}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lgpd-mask-mcp
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-mcp}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-acme}
+      PII_POLICY_PATH: /app/pii-policy.example.yaml
+      MAX_ROWS: ${MAX_ROWS:-50}
+      QUERY_TIMEOUT_MS: ${QUERY_TIMEOUT_MS:-5000}
+      MASK_SALT: ${MASK_SALT:?set MASK_SALT in .env}
+      ALLOWLIST_MODE: ${ALLOWLIST_MODE:-public_all}
+    volumes:
+      - ./pii-policy.example.yaml:/app/pii-policy.example.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+    profiles:
+      - full
+
+volumes:
+  pgdata:

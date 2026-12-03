@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo visual — lgpd-mask-mcp</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --ok: #3dd68c;
+      --fail: #f07178;
+      --muted: #8b9bb4;
+      --accent: #5cc8ff;
+      --border: #2a3548;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1b3a4b 0%, var(--bg) 55%);
+      color: #e7ecf3; line-height: 1.45; padding: 2rem;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 0.35rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .badge {
+      display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+      background: rgba(61,214,140,.15);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+    }
+    .flow {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      margin: 1.25rem 0 2rem; padding: 1rem; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .flow span {
+      background: #243044; padding: 0.4rem 0.7rem; border-radius: 8px;
+      font-size: 0.8rem; color: var(--accent);
+    }
+    .flow .arrow { color: var(--muted); background: transparent; padding: 0; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1rem;
+    }
+    .step h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .step .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.75rem; }
+    .status { float: right; font-size: 0.8rem; font-weight: 700; }
+    .status.ok { color: var(--ok); }
+    .status.fail { color: var(--fail); }
+    pre {
+      background: #0c1017; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.75rem 1rem; overflow: auto; font-size: 0.78rem;
+      max-height: 280px;
+    }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+    label { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Demo visual — lgpd-mask-mcp</h1>
+  <p class="sub">Build → plug stdio → chamadas reais das tools contra o Postgres Acme.</p>
+  <p><span class="badge">TODOS OS PASSOS OK</span></p>
+
+  <div class="flow">
+    <span>1 Build</span><span class="arrow">→</span>
+    <span>2 Plug node dist</span><span class="arrow">→</span>
+    <span>3 ping</span><span class="arrow">→</span>
+    <span>4 list/describe/classify</span><span class="arrow">→</span>
+    <span>5 sample_safe</span><span class="arrow">→</span>
+    <span>6 query_masked</span>
+  </div>
+
+  
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>0. Plug MCP (stdio)</h2>
+    <p class="meta">Client SDK abre o processo node dist/index.js e fala JSON-RPC no stdio — o mesmo que o Cursor faz.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>null</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "connected": true,
+  "server": "lgpd-mask-mcp"
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>1. listTools</h2>
+    <p class="meta">Cursor descobre quais tools existem antes de chamar qualquer uma.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>null</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "tools": [
+    "list_tables",
+    "describe_schema",
+    "classify_pii",
+    "sample_safe",
+    "query_masked",
+    "ping"
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>2. ping</h2>
+    <p class="meta">Health: policy carregada + Postgres Acme alcançável.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "message": "demo-visual"
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "ok": true,
+  "server": "lgpd-mask-mcp",
+  "version": "0.1.0",
+  "echo": "demo-visual",
+  "policyVersion": 1,
+  "db": {
+    "ok": true,
+    "allowlistMode": "public_all",
+    "tables": [
+      "customers",
+      "orders"
+    ],
+    "error": null
+  },
+  "tools": [
+    "ping",
+    "list_tables",
+    "describe_schema",
+    "classify_pii",
+    "sample_safe",
+    "query_masked"
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>3. list_tables</h2>
+    <p class="meta">Só tabelas na allowlist (Acme = public_all).</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "tables": [
+    "customers",
+    "orders"
+  ],
+  "schema": "public",
+  "allowlist_mode": "public_all"
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>4. describe_schema</h2>
+    <p class="meta">Colunas + flag PII (yaml/heuristic) — ainda sem ler valores.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "table": "customers"
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "table": "customers",
+  "schema": "public",
+  "columns": [
+    {
+      "name": "id",
+      "data_type": "integer",
+      "pii": false,
+      "source": "none"
+    },
+    {
+      "name": "full_name",
+      "data_type": "text",
+      "pii": true,
+      "pii_type": "name",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "name": "email",
+      "data_type": "text",
+      "pii": true,
+      "pii_type": "email",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "name": "cpf",
+      "data_type": "text",
+      "pii": true,
+      "pii_type": "cpf",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "name": "phone",
+      "data_type": "text",
+      "pii": true,
+      "pii_type": "phone",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "name": "notes",
+      "data_type": "text",
+      "pii": true,
+      "pii_type": "free_text",
+      "strategy": "redaction",
+      "source": "yaml"
+    },
+    {
+      "name": "created_at",
+      "data_type": "timestamp with time zone",
+      "pii": false,
+      "source": "none"
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>5. classify_pii</h2>
+    <p class="meta">Classificação explícita por coluna (origem yaml | heuristic | none).</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "table": "customers"
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "table": "customers",
+  "columns": [
+    {
+      "column": "id",
+      "pii": false,
+      "source": "none"
+    },
+    {
+      "column": "full_name",
+      "pii": true,
+      "pii_type": "name",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "column": "email",
+      "pii": true,
+      "pii_type": "email",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "column": "cpf",
+      "pii": true,
+      "pii_type": "cpf",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "column": "phone",
+      "pii": true,
+      "pii_type": "phone",
+      "strategy": "partial",
+      "source": "yaml"
+    },
+    {
+      "column": "notes",
+      "pii": true,
+      "pii_type": "free_text",
+      "strategy": "redaction",
+      "source": "yaml"
+    },
+    {
+      "column": "created_at",
+      "pii": false,
+      "source": "none"
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>6. sample_safe  ★ aceite D15</h2>
+    <p class="meta">Lê linhas do banco e devolve JÁ MASCARADAS. CPF cru = falha.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "table": "customers",
+  "limit": 3
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "table": "customers",
+  "limit": 3,
+  "row_count": 3,
+  "rows": [
+    {
+      "id": 1,
+      "full_name": "A********",
+      "email": "a********@example.com",
+      "cpf": "***.***.***-25",
+      "phone": "*******0001",
+      "notes": "[REDACTED]",
+      "created_at": "2026-12-03T00:41:21.643Z"
+    },
+    {
+      "id": 2,
+      "full_name": "B*********",
+      "email": "b*********@example.com",
+      "cpf": "***.***.***-05",
+      "phone": "*******0002",
+      "notes": null,
+      "created_at": "2026-12-03T00:41:21.643Z"
+    },
+    {
+      "id": 3,
+      "full_name": "C***********",
+      "email": "c******@example.org",
+      "cpf": "***.***.***-56",
+      "phone": "*******7777",
+      "notes": "[REDACTED]",
+      "created_at": "2026-12-03T00:41:21.643Z"
+    }
+  ],
+  "masked_columns": [
+    "full_name",
+    "email",
+    "cpf",
+    "phone",
+    "notes"
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>7. query_masked (join)</h2>
+    <p class="meta">Pedido estruturado → server monta SELECT + join; e-mail mascarado; amount ok.</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "from": "customers",
+  "joins": [
+    "orders"
+  ],
+  "where": "status=pending",
+  "limit": 5
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "from": "customers",
+  "limit": 5,
+  "row_count": 1,
+  "rows": [
+    {
+      "customers.id": 2,
+      "customers.email": "b*********@example.com",
+      "orders.amount_cents": 89900,
+      "orders.status": "pending"
+    }
+  ],
+  "masked_columns": [
+    "customers.email"
+  ],
+  "request": {
+    "from": "customers",
+    "columns": [
+      "customers.id",
+      "customers.email",
+      "orders.amount_cents",
+      "orders.status"
+    ],
+    "joins": [
+      {
+        "type": "inner",
+        "table": "orders",
+        "on": {
+          "left": "customers.id",
+          "right": "orders.customer_id"
+        }
+      }
+    ],
+    "where_count": 1,
+    "order_by": []
+  }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="status ok">OK</span>
+    <h2>8. query_masked bloqueado</h2>
+    <p class="meta">Tabela fora da allowlist / inexistente no public → erro controlado (não executa SQL perigoso).</p>
+    <div class="cols">
+      <div>
+        <label>INPUT</label>
+        <pre>{
+  "from": "pg_shadow",
+  "columns": [
+    "usename"
+  ]
+}</pre>
+      </div>
+      <div>
+        <label>OUTPUT</label>
+        <pre>{
+  "ok": false,
+  "error_code": "ALLOWLIST",
+  "message": "table not allowed: pg_shadow"
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <p class="sub">Gerado em 2026-12-03T00:46:25.202Z · arquivo: docs/demo/index.html</p>
+</body>
+</html>
