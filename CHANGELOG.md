@@ -9,10 +9,17 @@
 
 ## 2026-12-03 — Harden .gitignore / .dockerignore
 
-- **O quê:** `.gitignore` com allowlist Cursor (só `mcp.json.example` + `rules/`); bloqueio `.env*`, `pii-policy.yaml`, dumps/CSV, `.claude/`. `.dockerignore` alinhado (secrets + docs/specs fora do build context).
+- **O quê:** `.gitignore` com allowlist Cursor (só `mcp.json.example` + `rules/`); bloqueio `.env*`, `pii-policy.yaml`, dumps/CSV, `.claude/`. `.dockerignore` alinhado (secrets + docs/specs fora do build context). `docs/UPLOAD.md` atualizado com a mesma lista.
 - **Por quê:** Kayque pediu ignores corretos antes do PR.
 - **Antes → Depois:** Só `.cursor/mcp.json` ignorado → todo `.cursor/*` local fora, com exceções versionáveis.
-- **Impacto:** Menos risco de subir `mcp.json`/`.env` no git ou na imagem.
+- **Impacto:** Menos risco de subir `mcp.json`/`.env` no git ou na imagem; branch pushed e pronta para PR manual.
+
+## 2026-12-03 — Branch tech pronta para PR
+
+- **O quê:** `context`/`CHANGELOG` marcando `tech/restore-packaging-cursor-dx` como PR-ready (packaging + ignores + verificação de stack).
+- **Por quê:** Kayque abre o PR manualmente e pediu título/descrição no chat.
+- **Antes → Depois:** Trabalho local → branch remota atualizada.
+- **Impacto:** Só falta abrir o PR no GitHub.
 
 ## 2026-12-02 — Scrub paths absolutos + secrets dos artefatos versionáveis
 

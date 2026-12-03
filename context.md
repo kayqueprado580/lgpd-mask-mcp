@@ -2,12 +2,11 @@
 
 ## Agora (2026-12-03)
 
-- Branch `tech/restore-packaging-cursor-dx` (packaging + Cursor DX + docs + ignores endurecidos).
-- `.gitignore` / `.dockerignore`: secrets, `.cursor/mcp.json`, dumps; allowlist só `mcp.json.example` + `rules/`.
-- Stack verificada: `db` healthy, imagem `mcp` rebuilt OK após dockerignore.
-- Testes: 17 unit/integration + `test:db` + `smoke-sample` OK (PII mascarado).
-- `main` local alinhada a `origin/main`; entrega via PR (Kayque abre manualmente).
-- Host sem Node no PATH — happy path via Docker (`compose` + `node:20-alpine` para testes).
+- Branch `tech/restore-packaging-cursor-dx` **pushed** e PR-ready.
+- Conteúdo: packaging omitido do MVP (`package.json`, ignores, `.env.example`), Cursor rules/example, testes com entrypoints explícitos, ignores endurecidos.
+- `.gitignore` / `.dockerignore`: bloqueiam `.env*`, `pii-policy.yaml`, dumps/CSV, `.claude/`, `.cursor/*` local; allowlist só `mcp.json.example` + `rules/`.
+- Stack: `db` healthy, imagem `mcp` OK, 17 testes + smoke OK (PII mascarado).
+- `main` local = `origin/main`; entrega só via PR.
 
 ## Em discussão
 
@@ -16,19 +15,19 @@
 ## Decidido
 
 - Placeholders em examples; `.env` obrigatório para Compose/app.
-- Entrega desta restauração em branch `tech/` + PR (não push direto em `main`).
+- Entrega em branch `tech/` + PR manual (sem push direto em `main`).
 
 ## Pendente
 
-- [ ] Kayque: abrir PR com título/descrição fornecidos no chat
+- [ ] Kayque: abrir PR (título/descrição no chat)
 - [ ] Kayque: ao zipar/upload, excluir lista de `docs/UPLOAD.md`
 - [ ] Confirmar MCP no Cursor após reload se mexeu no mcp.json
 
 ## Últimas falas
 
-- Kayque: nova branch `tech/…`, commits, push; PR manual com título/descrição.
+- Kayque: incrementar changelog/context, commits, push da branch; título e descrição do PR no final.
 
 ## Próximo passo
 
-1. Kayque abre o PR no GitHub.  
+1. Abrir PR: `tech/restore-packaging-cursor-dx` → `main`.  
 2. Após merge: plugar MCP no Cursor e validar `sample_safe`.
