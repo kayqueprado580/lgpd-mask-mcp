@@ -1,0 +1,27 @@
+---
+description: Guardrails LGPD/MCP — proibições e obrigatórios
+alwaysApply: true
+---
+
+# Guardrails
+
+Fonte completa: `docs/GUARDRAILS.md`. Resumo always-on:
+
+## Proibido
+
+- Default de conexão para **produção** / banco de cliente real.
+- Tools com `INSERT`/`UPDATE`/`DELETE`/`DROP`/`TRUNCATE`/`COPY`/`ALTER`.
+- Devolver coluna PII **sem máscara**.
+- Commitar `.env`, dumps reais, CSV de pessoa, schema de empresa real.
+- Afirmar “garante conformidade LGPD”.
+- `console.log` no stdio do MCP (usar stderr).
+
+## Obrigatório
+
+- Só `SELECT`; allowlist de tabelas.
+- Policy YAML manda sobre heurística.
+- Max 50 linhas + timeout 5s (defaults em `docs/DECISIONS.md`).
+- Fixtures Acme = dados **sintéticos**.
+- Auditoria mínima sem PII no log.
+
+Em dúvida: bloquear e perguntar ao Kayque.

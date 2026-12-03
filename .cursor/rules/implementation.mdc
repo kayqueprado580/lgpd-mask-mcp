@@ -1,0 +1,14 @@
+---
+description: Como implementar — ordem, stack, escopo do agente
+alwaysApply: true
+---
+
+# Implementação
+
+1. Ler `AGENTS.md` → `context.md` → `docs/DECISIONS.md` → `docs/GUARDRAILS.md`.
+2. Seguir `docs/IMPLEMENTATION-ORDER.md` **sem pular** blocos.
+3. Stack MVP travada: Node 20+ / TypeScript · `@modelcontextprotocol/server` · Zod · `pg` · YAML · Postgres 16.
+4. Tools MVP: `list_tables` · `describe_schema` · `classify_pii` · `query_masked` · `sample_safe`.
+5. Não inventar métrica, garantia jurídica ou feature fora do MVP sem atualizar DECISIONS + OK do Kayque.
+6. Commit/push remoto só com OK explícito do Kayque.
+7. Workspace Empregos é estratégia/mapa legado — **este repositório** é a casa do código.

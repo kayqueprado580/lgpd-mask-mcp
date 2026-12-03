@@ -1,0 +1,42 @@
+# deps / build
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+# VCS / local agent
+.git
+.claude
+.cursor
+agent-transcripts
+
+# secrets / local policy
+.env
+.env.*
+!.env.example
+pii-policy.yaml
+
+# dumps / real data
+*.dump
+*.sql.gz
+exports
+data/real
+*.csv
+!fixtures/**
+
+# docs not needed in image build context
+docs
+specs
+CHANGELOG.md
+context.md
+AGENTS.md
+LICENSE
+README.md
+scripts
+docker
+
+# logs / OS
+*.log
+logs
+.DS_Store
+Thumbs.db

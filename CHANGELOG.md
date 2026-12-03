@@ -1,5 +1,26 @@
 # Changelog — lgpd-mask-mcp
 
+## 2026-12-03 — Restore packaging + verify stack (branch tech/)
+
+- **O quê:** Branch `tech/restore-packaging-cursor-dx` com `package.json`, `.gitignore`, `.dockerignore`, `.env.example`, rules Cursor e `mcp.json.example` (omitidos no commit inicial); scripts `test`/`test:db` com entrypoints explícitos; stack Compose + build + 17 testes + smoke OK. Ignores reforçados (`.cursor/*` com allowlist de example/rules, `.claude/`, secrets no Docker context).
+- **Por quê:** MVP no git sem `package.json`/ignores quebrava clone/build; glob `**/*.test.ts` pulava `mask.test.ts` no Alpine; entrega via PR em vez de push direto em `main`.
+- **Antes → Depois:** Artefatos locais só no disco → na branch; 6 testes acidentais → 17 verdes + smoke; commits locais em `main` → `main` alinhada a `origin/main`.
+- **Impacto:** Clone/build/test reproduzível após merge do PR; Kayque abre o PR manualmente.
+
+## 2026-12-03 — Harden .gitignore / .dockerignore
+
+- **O quê:** `.gitignore` com allowlist Cursor (só `mcp.json.example` + `rules/`); bloqueio `.env*`, `pii-policy.yaml`, dumps/CSV, `.claude/`. `.dockerignore` alinhado (secrets + docs/specs fora do build context). `docs/UPLOAD.md` atualizado com a mesma lista.
+- **Por quê:** Kayque pediu ignores corretos antes do PR.
+- **Antes → Depois:** Só `.cursor/mcp.json` ignorado → todo `.cursor/*` local fora, com exceções versionáveis.
+- **Impacto:** Menos risco de subir `mcp.json`/`.env` no git ou na imagem; branch pushed e pronta para PR manual.
+
+## 2026-12-03 — Branch tech pronta para PR
+
+- **O quê:** `context`/`CHANGELOG` marcando `tech/restore-packaging-cursor-dx` como PR-ready (packaging + ignores + verificação de stack).
+- **Por quê:** Kayque abre o PR manualmente e pediu título/descrição no chat.
+- **Antes → Depois:** Trabalho local → branch remota atualizada.
+- **Impacto:** Só falta abrir o PR no GitHub.
+
 ## 2026-12-02 — Scrub paths absolutos + secrets dos artefatos versionáveis
 
 - **O quê:** Removidos paths `C:/Users/...` de README/`mcp.json.example`; placeholders `<ABSOLUTE_PATH_TO_THIS_REPO>` / `<LOCAL_*>`; `.env.example` sem senha real; Compose exige senha/salt via `.env`; `DATABASE_URL` obrigatória no código; `docs/UPLOAD.md` (upload web não respeita gitignore); limpeza de paths Empregos em AGENTS/rules.

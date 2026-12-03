@@ -1,0 +1,33 @@
+{
+  "name": "lgpd-mask-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server: masked Postgres reads to reduce PII exposure in agent context",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "lgpd-mask-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/mask.test.ts src/query/builder.test.ts src/db/postgres.integration.test.ts",
+    "test:db": "tsx --test src/db/postgres.integration.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "pg": "^8.16.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
